@@ -1,6 +1,4 @@
 
-
-/* @import "$HOME/.config/colors/colors.css" */
 @import "./colors/colors.css";
 
 * {
@@ -12,13 +10,14 @@
 
 window,
 tooltip {
-    background-color: alpha(@background, 0.7);
-    border-radius: 1px;
+    background-color: alpha(@background, 0.95);
+    color: @foreground;
+    border-radius: 5px;
 }
 
 #waybar {
-    background: alpha(@background, 0);
-    border-radius: 0;
+    background: transparent;
+    color: @foreground;
 }
 
 #workspaces {
@@ -32,34 +31,30 @@ tooltip {
     min-height: 18px;
     padding: 3px;
     border-radius: 50%;
+    background: transparent;
 }
 
 #workspaces button:hover {
     color: @gray-light;
-    transition: none;
-    border-bottom: 0px solid @gray-light;
-    border-radius: 50%;
+    background: transparent;
 }
 
 #workspaces button.active {
-    color: @foreground;        /* bright white */
-    border: 0px solid @foreground;
-    border-radius: 50%;
+    color: @foreground;
+    background: transparent;
 }
 
 #workspaces button.urgent {
     background-color: @gray-dark;
     color: @foreground;
-    border-radius: 50%;
 }
 
 #custom-power,
 #bluetooth,
 #network,
-#battery,
 #pulseaudio,
 #clock {
-    padding: 0 1px;
+    padding: 0 3px;
 }
 
 #bluetooth {
@@ -68,21 +63,9 @@ tooltip {
     color: @gray-light;
 }
 
-#network {
-    margin-left: 3px;
-    margin-right: 3px;
-    color: @gray-light;
-}
-
-#battery {
-    margin-left: 3px;
-    margin-right: 3px;
-    color: @gray-light;
-}
-
+#network,
 #pulseaudio {
-    margin-left: 3px;
-    margin-right: 6px;
+    margin: 0 3px;
     color: @gray-light;
 }
 
@@ -92,31 +75,23 @@ tooltip {
 }
 
 #custom-power {
-    padding: 0px 0px 0px 10px;
+    padding-left: 10px;
     color: @gray-mid;
 }
 
-#backlight {
-    margin-right: 3px;
-    margin-left: 3px;
-    transition: none;
-    color: @gray-light;
-    transition: 0.3s;
+#custom-power:hover {
+    color: @foreground;
 }
 
 #tray {
-    padding-right: 1px;
+    padding-right: 3px;
     color: @gray-light;
 }
 
-
-/* Minimal thin border around all modules */
-#waybar > * {
+#waybar > box > * {
     border: 1px solid rgba(200, 200, 200, 0.15);
-    border-radius: 1px;
-    padding: 1px 2px;
-    margin-top: 1px;
-    margin-right: 1px;
-    margin-left: 1px;
-    background-color: rgba(0, 0, 0, 0.8); 
+    border-radius: 3px;
+    padding: 2px 4px;
+    margin: 1px;
+    background-color: rgba(0, 0, 0, 0.8);
 }
