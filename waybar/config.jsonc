@@ -62,7 +62,7 @@
     },
 
     "custom/power": {
-        "format": " ",
+        "format": "󰌽",
         "tooltip": false
     },
 
